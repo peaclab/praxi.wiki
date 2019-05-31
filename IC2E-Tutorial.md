@@ -6,3 +6,11 @@ This tutorial will cover the basics of all of Praxi's tools and uses, including:
 * **Single-label** experiments
 * **Multi-label** experiments
 * **Iterative** training
+
+### Recording **Changesets**
+
+### Converting Changesets into **Tagsets**
+
+### Single-label Experiments
+
+### Multi-label Experiments
