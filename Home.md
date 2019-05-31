@@ -10,5 +10,7 @@ Praxi is a software discovery tool intended to assist software discovery in clou
 3. **Train a Classifier**: Once you have a sufficient number of labeled tagsets, use them to train a [Vowpal Wabbit](https://github.com/VowpalWabbit/vowpal_wabbit/wiki) (VW) machine learning model
 4. **Make Predictions**: Pass unlabeled tagsets into the classifier to obtain predictions
 
+![praxi_workflow_final](https://user-images.githubusercontent.com/18174572/58730691-d7d92a00-83ba-11e9-9bd5-89d910a79dda.png)
+
 This repository contains everything you will need to start using Praxi. 
 
