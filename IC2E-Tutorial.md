@@ -139,4 +139,49 @@ To illustrate the utility of iterative testing, we will train our initial iterat
 
 We will only be performing a field test for this part of the demo.
 
-To save a model, you just need to include the `-i` flag when you run the experiment. 
+To save a model, you just need to include the `-i` flag when you run the experiment. Let's create this model and run it against our original testing data:
+
+    ./demo_main.py -t demo_tagsets/iter_init -s demo_tagsets/sl_test_tag -o results -i
+
+# ADD OPTION TO PRINT MISLABELED TAGSETS, DO THIS SO YOU CAN SEE WHAT IS WRONG
+
+The first thing to notice is the addition of two new files to the `demo` folder, your current working directory. One of these is `it_model.vw`, which contains the binary for the trained VW model, and the other is `it_model.p`, which contains  information necessary to continue training this model, such as previously seen labels. These files will be important in the next step of iterative training. 
+
+Now lets take a look at our iterative result summary in the `results/` directory:
+
+    SINGLE LABEL EXPERIMENTAL REPORT:
+    Generated Mon Jun  3 13:40:15 2019
+
+    EXPERIMENT WITH 250 TEST CHANGESETS
+    F1 SCORE : 0.919 weighted
+    PRECISION: 0.907 weighted
+    RECALL   : 0.940 weighted
+
+    Preds: 250
+    Hits: 235
+    Misses: 15
+
+Here we can see we indeed mislabeled 15 tagsets. Now let's see if we can improve our model so it can correctly identify `zsh`, `marisa`, and `wordpress`.
+
+### Retraining with Additional Data
+We will retrain our original model using the changesets in `iter_add/` (5 examples each of `zsh`, `marisa`, and `wordpress`). The `-p` argument allows us to pass in a previously trained model to iteratively train.
+
+    ./demo_main.py -t demo_tagsets/iter_add -s demo_tagsets/sl_test_tag -o results -i -p it_model.p
+
+Now when we look at the prediction results:
+
+    SINGLE LABEL EXPERIMENTAL REPORT:
+    Generated Mon Jun  3 13:57:19 2019
+
+    EXPERIMENT WITH 250 TEST CHANGESETS
+    F1 SCORE : 1.000 weighted
+    PRECISION: 1.000 weighted
+    RECALL   : 1.000 weighted
+
+    Preds: 250
+    Hits: 250
+    Misses: 0
+
+We can see that our model was able to correctly identify all of the tagsets! 
+
+Congratulations, you have completed this tutorial! :)
