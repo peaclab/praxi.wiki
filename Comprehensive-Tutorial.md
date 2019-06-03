@@ -137,13 +137,32 @@ To illustrate the utility of iterative testing, we will train our initial iterat
 
 We will only be performing a field test for this part of the demo.
 
-To save a model, you just need to include the `-i` flag when you run the experiment. Let's create this model and run it against our original testing data:
+To save a model, you just need to include the `-i` flag when you run the experiment. We will also add -l, which prints every missed label and what it was supposed to be to the terminal. Let's create this model and run it against our original testing data:
 
-    ./demo_main.py -t demo_tagsets/iter_init -s demo_tagsets/sl_test_tag -o results -i
+    ./demo_main.py -t demo_tagsets/iter_init -s demo_tagsets/sl_test_tag -o results -i -l
 
-# ADD OPTION TO PRINT MISLABELED TAGSETS, DO THIS SO YOU CAN SEE WHAT IS WRONG
+We see the following printed to the terminal:
 
-The first thing to notice is the addition of two new files to the `demo` folder, your current working directory. One of these is `it_model.vw`, which contains the binary for the trained VW model, and the other is `it_model.p`, which contains  information necessary to continue training this model, such as previously seen labels. These files will be important in the next step of iterative training. 
+    Misclassified labels:
+    label: zsh prediction: lynx
+    label: marisa prediction: tree
+    label: marisa prediction: powertop
+    label: marisa prediction: tree
+    label: zsh prediction: lynx
+    label: zsh prediction: lynx
+    label: wordpress prediction: nmap
+    label: marisa prediction: powertop
+    label: wordpress prediction: nmap
+    label: wordpress prediction: nmap
+    label: wordpress prediction: nmap
+    label: zsh prediction: lynx
+    label: wordpress prediction: nmap
+    label: marisa prediction: tree
+    label: zsh prediction: lynx
+
+As we expected, the model was unable to correctly identify any instances of the applications we did not provide examples of. 
+
+Now let's look at what the program actually did. There should be  two new files in the `demo` folder, your current working directory. One of these is `it_model.vw`, which contains the binary for the trained VW model, and the other is `it_model.p`, which contains  information necessary to continue training this model, such as previously seen labels. These files will be important in the next step of iterative training. 
 
 Now lets take a look at our iterative result summary in the `results/` directory:
 
