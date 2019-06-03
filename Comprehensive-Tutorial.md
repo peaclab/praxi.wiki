@@ -1,5 +1,3 @@
-# Welcome to the IC2E Praxi Tutorial
-
 This tutorial will cover the basics of all of Praxi's tools and uses, including:
 * Recording **changesets**
 * Converting changesets into **tagsets**
