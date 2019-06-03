@@ -1,4 +1,3 @@
-# Tutorial Changesets
 This page exists to provide information about the changeset data provided for use in the [Praxi IC2E tutorial](https://github.com/deltasherlock/praxi/wiki/IC2E-Tutorial). 
 
 ### Clean vs. Dirty Changesets
