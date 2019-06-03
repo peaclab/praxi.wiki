@@ -10,7 +10,7 @@ This tutorial will cover the basics of all of Praxi's tools and uses, including:
 ### Note: Cross Validation
 Praxi offers the option to run experiments with or without cross validation. Cross validation is a technique commonly used to test the effectiveness of machine learning models. K-fold cross validation, which is used in this framework, consists of partitioning a data set into k groups. Then, one of these groups is removed and the model is trained on the remaining groups. Finally, the excluded group is use for testing. This is repeated k times, and each time the test group changes so all the data is in the test set at some point. 
 
-Cross validation gives a better picture of Praxi's performance and is widely used in research settings. However, in practice it would not be used as the labels for the test tagsets would not be known. Thus, option to run experiments with and without cross validation are included. For cross validation experiments, the program expects **only** a training directory, which will be partitioned into training and test sets. If you wish to run an experiment with no cross validation, Praxi will expect both a training and a testing directory.   
+Cross validation gives a better picture of Praxi's performance and is widely used in research settings. However, in practice it would not be used as the labels for the test tagsets would not be known. Thus, option to run experiments with and without cross validation are included. For cross validation experiments, the program expects **only** a training directory, which will be partitioned into training and test sets. If you wish to run an experiment with no cross validation, or a "field test", Praxi will expect both a training and a testing directory.   
 
 ## Recording **Changesets**
 Before we do anything, make sure you are in the proper directory:
@@ -87,5 +87,56 @@ In your `results` directory there should be three more new files: `praxi_exp-1.l
 This experiment has an F1 score of one, meaning it correctly predicted the label of every single changeset. The reason for the increased accuracy of the model is the increased size of the training set. In the cross validation experiments, since the training tagsets are being partitioned into four folds, each trial runs with 750 training tagsets and 250 testing tagsets. However, in this new experiment, all 1000 tagsets in the training directory are used for training, allowing the VW model to make more accurate predictions. 
 
 ## Multi-label Experiments
+Now that you have mastered single-label experiments, let's see what we can do with multiple labels. In practice, it is likely that the changesets that Praxi will for training as well as those it will try to identify may contain filesystem changes containing multiple installations. Consequently, Praxi has functionality to work with these types of changesets. We will again perform an experiment with cross validation as well as one without. 
+
+For the cross validation experiment, we will again provide the program with a training directory, a result directory, and the number of folds desired. In addition, we will indicate that we are running a multi-label experiment with the `-m` flag (for a comprehensive guide to command line see [this](https://github.com/deltasherlock/praxi/wiki/Command-Line-Arguments) page). 
+
+    ./demo_main.py -t demo_tagsets/ml_train_tag -o results -m -n 4
+
+We obtain three files in our directory as before: ``, ``, and ``, with similar contents. If we look at our result summary, we see: 
+
+    MULTILABEL EXPERIMENT REPORT
+    Generated Mon Jun  3 10:59:21 2019
+
+    Args: -b 26 --learning_rate 1.5 --passes 10 --csoaa 83 --kill_cache --cache_file a.cache
+
+    4 FOLD CROSS VALIDATION WITH 1000 CHANGESETS
+    F1 SCORE : 0.798 weighted
+    PRECISION: 0.811 weighted
+    RECALL   : 0.791 weighted
+
+It is clear that the multi-label classifications are significantly less accurate than the single label were. This is largely due to the limited number of changesets used in training for the sake of cutting down runtime. In addition, the arguments to Vowpal Wabbit were not optimized for multi-label experiments. Tweaking the parameters and passing them in with the -w argument could help. Another way to improve the performance of multi-label classification include providing single label training changesets. These will provide cleaner examples that will help the model pick out specific applications. The fact that our model was trained on multi-label changesets definitely contributed to its relatively low accuracy. 
+
+We can also perform field tests on multi-label changesets. To try this yourself, run the following:
+
+    ./demo_main.py -t demo_tagsets/ml_train_tag -s demo_tagsets/ml_test_tag -o results -m
+
+Our result summary looks like:
+
+    MULTILABEL EXPERIMENT REPORT
+    Generated Mon Jun  3 12:23:09 2019
+
+    Args: -b 26 --learning_rate 1.5 --passes 10 --csoaa 83 --kill_cache --cache_file a.cache
+
+    EXPERIMENT WITH 250 CHANGESETS
+    F1 SCORE : 0.828 weighted
+    PRECISION: 0.853 weighted
+    RECALL   : 0.821 weighted
+
+Again, the higher accuracy is the result of the increased number of training changesets. You have successfully run both types of multi-label experiments!
+
+If you want to clear out your result directory before moving on, use the following command:
+
+    rm results/*
 
 ## Iterative Experiments
+
+The final topic we will cover is iterative training. Iterative training is invaluable extremely useful because it eliminates the need to retrain a model from scratch every time you want to add new data. A model can be saved to a file and then retrained with additional examples at any point. We will start by training and saving a model.
+
+### Initial Model Training: 
+
+To illustrate the utility of iterative testing, we will train our initial iterative model with examples of 47 out of the 50 applications in the single label training (`sl_train`) directory. All examples of `zsh`, `marisa`, and `wordpress` will be removed. We will then test it on the original single label testing data and see that it will have problems identifying any examples of the three applications we removed from the training set. 
+
+We will only be performing a field test for this part of the demo.
+
+To save a model, you just need to include the `-i` flag when you run the experiment. 
