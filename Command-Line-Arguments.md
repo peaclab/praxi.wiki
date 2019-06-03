@@ -19,6 +19,8 @@ This file has a lot more options to play with. The command line flag options are
     * for cross validation, indicated desired number of folds
 * -v 
     * Adding this flag provides a more detailed log file of runtime events (default: just errors and warnings recorded)
+* -l
+    * Prints the actual and predicted labels for all misidentified tagsets (only works for field tests)
 * -i
     * raise this flag if you are performing an iterative experiment; the model file and classifier instance will be saved (in .vw and .p files, respectively) to the working directory (**iterative testing not currently supported for multilabel experiments**) 
 * -p [classifier file name]
