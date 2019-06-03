@@ -56,7 +56,35 @@ Now we are ready to run the experiment:
 
     ./demo_main.py -t demo_tagsets/sl_train_tag -o results -n 4
 
-Running this command will generate three files in the `/results` directory. The first, `praxi_exp-0.log`, is a log file containing runtime comments generated while the program was running. The file you just generated contains nothing since the default verbosity of log messages only includes warn and error messages, which did not occur. For more detailed logs, include the flag `-v` when you run demo_main.py. The next file you will notice in the results directory is `single_exp_summary-0.txt`. This contains the statistics (precision, recall, and F1 scores) detailing how well Praxi did in identifying the test labels.
+Running this command will generate three files in the `/results` directory. The first, `praxi_exp-0.log`, is a log file containing runtime comments generated while the program was running. The file you just generated contains nothing since the default verbosity of log messages only includes warn and error messages, which did not occur. For more detailed logs, include the flag `-v` when you run demo_main.py. The next file you will notice in the results directory is `single_exp_summary-0.txt`. This contains the statistics detailing how well Praxi did in identifying the test labels:
+
+    SINGLE LABEL EXPERIMENTAL REPORT:
+    Generated Fri May 31 16:06:27 2019
+
+    4 FOLD CROSS VALIDATION WITH 1000 CHANGESETS
+    F1 SCORE : 0.989 weighted
+    PRECISION: 0.991 weighted
+    RECALL   : 0.989 weighted
+
+Precision, recall and F1 score are standard performance metrics used to evaluate machine learning models. You can read more about precision and recall [here](https://en.wikipedia.org/wiki/Precision_and_recall). And F1 score [here](https://en.wikipedia.org/wiki/F1_score). 
+
+The final file that you will find in the results directory is [pickle](https://docs.python.org/3/library/pickle.html) file called `single_test-0.p`. This contains a list 4 of tuples, one for each fold, containing the true and predicted list of labels for that fold. 
+
+Now let's try an experiment without cross validation: something that is more likely to occur in real-world usage of Praxi. The arguments we will use are pretty similar, and we will save the results to the same directory as before: 
+
+    ./demo_main.py -t demo_tagsets/sl_train_tag -s demo_tagsets/sl_test_tag -s -o results 
+
+In your `results` directory there should be three more new files: `praxi_exp-1.log`, `single_exp_summary-1.txt`, and `single_test-1.p`. These files contain essentially the same information as a cross validation experiment. The only difference is that the testing data is never used for testing, so there is only one instance of the testing/training process. Consequently, the performance metrics are from that single trial instead of being the average of several trials. As we can see from the results: 
+
+    SINGLE LABEL EXPERIMENTAL REPORT:
+    Generated Mon Jun  3 09:24:14 2019
+
+    EXPERIMENT WITH 250 TEST CHANGESETS
+    F1 SCORE : 1.000 weighted
+    PRECISION: 1.000 weighted
+    RECALL   : 1.000 weighted
+
+This experiment has an F1 score of one, meaning it correctly predicted the label of every single changeset. The reason for the increased accuracy of the model is the increased size of the training set. In the cross validation experiments, since the training tagsets are being partitioned into four folds, each trial runs with 750 training tagsets and 250 testing tagsets. However, in this new experiment, all 1000 tagsets in the training directory are used for training, allowing the VW model to make more accurate predictions. 
 
 ## Multi-label Experiments
 
