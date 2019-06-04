@@ -54,7 +54,7 @@ Now we are ready to run the experiment:
 
     ./demo_main.py -t demo_tagsets/sl_train_tag -o results -n 4
 
-Running this command will generate three files in the `/results` directory. The first, `praxi_exp-0.log`, is a log file containing runtime comments generated while the program was running. The file you just generated contains nothing since the default verbosity of log messages only includes warn and error messages, which did not occur. For more detailed logs, include the flag `-v` when you run demo_main.py. The next file you will notice in the results directory is `single_exp_summary-0.txt`. This contains the statistics detailing how well Praxi did in identifying the test labels:
+Running this command will generate three files in the `/results` directory. The first, `praxi_exp-0.log`, is a log file containing runtime comments generated while the program was running. The file you just generated contains nothing since the default verbosity of log messages only includes warn and error messages, which did not occur. For more detailed logs, include the flag `-v` when you run demo_main.py. The next file you will notice in the results directory is `single_exp_cv_summary-0.txt`. This contains the statistics detailing how well Praxi did in identifying the test labels:
 
     SINGLE LABEL EXPERIMENTAL REPORT:
     Generated Fri May 31 16:06:27 2019
@@ -72,7 +72,7 @@ Now let's try an experiment without cross validation: something that is more lik
 
     ./demo_main.py -t demo_tagsets/sl_train_tag -s demo_tagsets/sl_test_tag -s -o results 
 
-In your `results` directory there should be three more new files: `praxi_exp-1.log`, `single_exp_summary-1.txt`, and `single_test-1.p`. These files contain essentially the same information as a cross validation experiment. The only difference is that the testing data is never used for testing, so there is only one instance of the testing/training process. Consequently, the performance metrics are from that single trial instead of being the average of several trials. As we can see from the results: 
+In your `results` directory there should be three more new files: `praxi_exp-1.log`, `single_exp_summary-0.txt`, and `single_test-1.p`. These files contain essentially the same information as a cross validation experiment. The only difference is that the testing data is never used for testing, so there is only one instance of the testing/training process. Consequently, the performance metrics are from that single trial instead of being the average of several trials. As we can see from the results: 
 
     SINGLE LABEL EXPERIMENTAL REPORT:
     Generated Mon Jun  3 09:24:14 2019
@@ -82,16 +82,20 @@ In your `results` directory there should be three more new files: `praxi_exp-1.l
     PRECISION: 1.000 weighted
     RECALL   : 1.000 weighted
 
-This experiment has an F1 score of one, meaning it correctly predicted the label of every single changeset. The reason for the increased accuracy of the model is the increased size of the training set. In the cross validation experiments, since the training tagsets are being partitioned into four folds, each trial runs with 750 training tagsets and 250 testing tagsets. However, in this new experiment, all 1000 tagsets in the training directory are used for training, allowing the VW model to make more accurate predictions. 
+    Preds: 250
+    Hits: 250
+    Misses: 0
+
+This experiment has an F1 score of 1.00, meaning it correctly predicted the label of every single changeset. The reason for the increased accuracy of the model is the increased size of the training set. In the cross validation experiments, since the training tagsets are being partitioned into four folds, each trial runs with 750 training tagsets and 250 testing tagsets. However, in this new experiment, all 1000 tagsets in the training directory are used for training, allowing the VW model to make more accurate predictions. 
 
 ## Multi-label Experiments
 Now that you have mastered single-label experiments, let's see what we can do with multiple labels. In practice, it is likely that the changesets that Praxi will for training as well as those it will try to identify may contain filesystem changes containing multiple installations. Consequently, Praxi has functionality to work with these types of changesets. We will again perform an experiment with cross validation as well as one without. 
 
-For the cross validation experiment, we will again provide the program with a training directory, a result directory, and the number of folds desired. In addition, we will indicate that we are running a multi-label experiment with the `-m` flag (for a comprehensive guide to command line see [this](https://github.com/deltasherlock/praxi/wiki/Command-Line-Arguments) page). 
+For the cross validation experiment, we will provide the program with a training directory, a result directory, and the number of folds desired. In addition, we will indicate that we are running a multi-label experiment with the `-m` flag (for a comprehensive guide to command line flags see [this](https://github.com/deltasherlock/praxi/wiki/Command-Line-Arguments) page). 
 
     ./demo_main.py -t demo_tagsets/ml_train_tag -o results -m -n 4
 
-We obtain three files in our directory as before: ``, ``, and ``, with similar contents. If we look at our result summary, we see: 
+We obtain three files in our directory as before: a log file, a pickle file, and a result summary (`multi_exp_cv_summary-0.txt`), with similar contents. If we look at our result summary, we see: 
 
     MULTILABEL EXPERIMENT REPORT
     Generated Mon Jun  3 10:59:21 2019
@@ -109,14 +113,14 @@ We can also perform field tests on multi-label changesets. To try this yourself,
 
     ./demo_main.py -t demo_tagsets/ml_train_tag -s demo_tagsets/ml_test_tag -o results -m
 
-Our result summary looks like:
+Our result summary (`multi_exp_summary-0.txt`) looks like:
 
     MULTILABEL EXPERIMENT REPORT
     Generated Mon Jun  3 12:23:09 2019
 
     Args: -b 26 --learning_rate 1.5 --passes 10 --csoaa 83 --kill_cache --cache_file a.cache
 
-    EXPERIMENT WITH 250 CHANGESETS
+    EXPERIMENT WITH 250 TEST CHANGESETS
     F1 SCORE : 0.828 weighted
     PRECISION: 0.853 weighted
     RECALL   : 0.821 weighted
@@ -164,10 +168,12 @@ As we expected, the model was unable to correctly identify any instances of the 
 
 Now let's look at what the program actually did. There should be  two new files in the `demo` folder, your current working directory. One of these is `it_model.vw`, which contains the binary for the trained VW model, and the other is `it_model.p`, which contains  information necessary to continue training this model, such as previously seen labels. These files will be important in the next step of iterative training. 
 
-Now lets take a look at our iterative result summary in the `results/` directory:
+If we look at our iterative result summary (`iter_exp_summary-0.txt`) in the `results/` directory:
 
     SINGLE LABEL EXPERIMENTAL REPORT:
     Generated Mon Jun  3 13:40:15 2019
+
+    LABEL COUNT: 50
 
     EXPERIMENT WITH 250 TEST CHANGESETS
     F1 SCORE : 0.919 weighted
@@ -185,10 +191,12 @@ We will retrain our original model using the changesets in `iter_add/` (5 exampl
 
     ./demo_main.py -t demo_tagsets/iter_add -s demo_tagsets/sl_test_tag -o results -i -p it_model.p
 
-Now when we look at the prediction results:
+Now when we look at the prediction results (`iter_exp_summary-1.txt`):
 
     SINGLE LABEL EXPERIMENTAL REPORT:
     Generated Mon Jun  3 13:57:19 2019
+
+    LABEL COUNT: 50
 
     EXPERIMENT WITH 250 TEST CHANGESETS
     F1 SCORE : 1.000 weighted
