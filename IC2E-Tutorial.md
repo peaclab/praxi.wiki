@@ -106,13 +106,37 @@ Finally, `praxi_exp-0.log` is a log file containing runtime comments generated w
 
 Since this model is unable to identify instances of `zsh`, `marisa`, or `wordpress`, it will not be very useful in solving our problem. Let's see what we can do to make our model more effective. 
 
+#######################################################################################################################
 ## Recording a Changeset 
 What we need to do is provide our model with examples of the applications `zsh`, `marisa`, and `wordpress` so it will be able to subsequently recognize them. Let's try recording one ourselves. Open up a second terminal (we will need both for the recording process). 
 
 ## Converting to Tagsets
 Now we need to convert our changeset into a tagset so we can pass it in to VW.
 
-## Retraining our Model
-We are finally ready to retrain our model. 
+#######################################################################################################################
 
+## Retraining our Model
+We are finally ready to retrain our model. We will use the tagsets in `iter_add/` (5 examples each of `zsh`, `marisa`, and `wordpress`). The `-p` argument allows us to pass in a previously trained model to iteratively train.
+
+    ./demo_main.py -t demo_tagsets/iter_add -s demo_tagsets/sl_test_tag -o results -i -p it_model.p
+
+Now when we look at the prediction results (`iter_exp_summary-1.txt`):
+
+    SINGLE LABEL EXPERIMENTAL REPORT:
+    Generated Mon Jun  3 13:57:19 2019
+
+    LABEL COUNT: 50
+
+    EXPERIMENT WITH 250 TEST CHANGESETS
+    F1 SCORE : 1.000 weighted
+    PRECISION: 1.000 weighted
+    RECALL   : 1.000 weighted
+
+    Preds: 250
+    Hits: 250
+    Misses: 0
+
+We can see that our model was able to correctly identify all of the tagsets! So, by retraining our initial model on examples of `zsh`, `marisa`, and `wordpress`, we improved its ability to identify these three applications when tested. 
+
+Congratulations, you have completed this tutorial! :)
 
