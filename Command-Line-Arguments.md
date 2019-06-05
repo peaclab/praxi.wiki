@@ -1,4 +1,9 @@
 ## Generating Tagsets: tagset_gen.py
+The tagset generation file has the following command line options:
+* -c  [directory path]
+    * changeset directory (**REQUIRED**)
+* -t [directory path]
+    * desired tagset directory (creates a directory in the working directory by default)
 
 ## Running Experiments: main.py
 
