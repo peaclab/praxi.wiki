@@ -22,7 +22,7 @@ Once you have recorded a substantial number of changesets, the next step is to g
 
 To generate a directory of tagsets for a given directory of changesets, run the following command:
 
-    ./tagset_gen.py [changeset_directory_name] [tagset_directory_name]
+    ./tagset_gen.py -c [changeset_directory_name] -t [tagset_directory_name]
 
 Note that you can use absolute or relative paths for this command. In addition, the tagset_directory_name argument is optional. If it is not provided, a tagset directory will be created in the working directory (named tagesets-x).
 
@@ -36,7 +36,7 @@ we see it contains `ml_test`, `ml_train`, `sl_test`, and `sl_train`. Let's conve
 
 Now you are ready to run the `./tagset_gen.py` command:
 
-    ./tagset_gen.py demo_changesets/sl_test sl_test_tags
+    ./tagset_gen.py -t demo_changesets/sl_test -c sl_test_tags
 
 If you look in the `sl_test_tags` directory now, it will have 250 tagsets. Their names are identical the names of the changesets to which they correspond except they have a `.tag` extension instead of a `.yaml`. You've successfully created your first tagsets!
 
