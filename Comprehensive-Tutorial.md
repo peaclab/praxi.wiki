@@ -66,7 +66,7 @@ Running this command will generate three files in the `/results` directory. The 
 
 Precision, recall and F1 score are standard performance metrics used to evaluate machine learning models. You can read more about precision and recall [here](https://en.wikipedia.org/wiki/Precision_and_recall) and F1 score [here](https://en.wikipedia.org/wiki/F1_score). 
 
-The final file that you will find in the results directory is [pickle](https://docs.python.org/3/library/pickle.html) file called `single_test-0.p`. This contains a list 4 of tuples, one for each fold, containing the true and predicted list of labels for that fold. 
+The final file that you will find in the results directory is [pickle](https://docs.python.org/3/library/pickle.html) file called `single_test-0.p`. This contains 4 lists of tuples, one for each fold, containing the true and predicted list of labels for that fold. 
 
 Now let's try an experiment without cross validation: something that is more likely to occur in real-world usage of Praxi. The arguments we will use are pretty similar, and we will save the results to the same directory as before: 
 
