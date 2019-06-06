@@ -106,11 +106,8 @@ Finally, `praxi_exp-0.log` is a log file containing runtime comments generated w
 
 Since this model is unable to identify instances of `zsh`, `marisa`, or `wordpress`, it will not be very useful in solving our problem. Let's see what we can do to make our model more effective. 
 
-#######################################################################################################################
 ## Recording a Changeset 
 What we need to do is provide our model with examples of the applications `zsh`, `marisa`, and `wordpress` so it will be able to subsequently recognize them. Let's try making one ourselves. We will record a changeset during the download of `zsh` and then use it (along with some others) to retrain our model.
-
-
 
 Open up a second terminal (we will need both for the recording process). We will put our new changeset in the directory `new_changesets`, which already has some examples of our three apps of interest. Run the following command: 
 
