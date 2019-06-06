@@ -108,12 +108,33 @@ Since this model is unable to identify instances of `zsh`, `marisa`, or `wordpre
 
 #######################################################################################################################
 ## Recording a Changeset 
-What we need to do is provide our model with examples of the applications `zsh`, `marisa`, and `wordpress` so it will be able to subsequently recognize them. Let's try recording one ourselves. Open up a second terminal (we will need both for the recording process). 
+What we need to do is provide our model with examples of the applications `zsh`, `marisa`, and `wordpress` so it will be able to subsequently recognize them. Let's try making one ourselves. We will record a changeset during the download of `zsh` and then use it (along with some others) to retrain our model.
+
+
+
+Open up a second terminal (we will need both for the recording process). We will put our new changeset in the directory `new_changesets`, which already has some examples of our three apps of interest. Run the following command: 
+
+    ./cs_rec.py -t new_changesets -l test
+
+The argument `-t` is the directory in which you would like to save the new changeset and the `-l` argument is the label you will assign to it. You should now see the following printed to the terminal:
+
+    Recording started
+    Press Enter to continue...
+
+Now switch to the other terminal and install `zsh` with the following command:
+
+    sudo apt install zsh
+
+Once the installation has finished, go back to the other terminal and hit `enter`. This will end the recording and save the changeset file to the `new_changesets` folder. If you look in the folder, you will see our new changeset named `zsh-0.txt`. Let's quickly change the naming conventions so it will look more like the others (specifically, we should give it a unique ID).
+
+    cp zsh-0.txt zsh.11111.yaml
+
+Now we have the changesets we need to retrain our model. 
 
 ## Converting to Tagsets
-Now we need to convert our changeset into a tagset so we can pass it in to VW.
+However, we first need to convert our changesets into tagsets, the format accepted by the machine learning tool VW. We will use the `tagset_gen.py` file to convert all of the changesets in `new_changesets` to the currently empty directory `demo_tagsets/init_add`. To do this, run:
 
-#######################################################################################################################
+    ./tagset_gen.py -c new_changesets -t demo_tagsets/iter_add
 
 ## Retraining our Model
 We are finally ready to retrain our model. We will use the tagsets in `iter_add/` (5 examples each of `zsh`, `marisa`, and `wordpress`). The `-p` argument allows us to pass in a previously trained model to iteratively train.
