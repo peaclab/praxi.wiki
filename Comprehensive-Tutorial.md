@@ -130,8 +130,4 @@ If you want to clear out your result directory before moving on, use the followi
 
 ## Iterative Experiments
 
-The final topic we will cover is iterative training. Iterative training is invaluable extremely useful because it eliminates the need to retrain a model from scratch every time you want to add new data. A model can be saved to a file and then retrained with additional examples at any point. We will start by training and saving a model.
-
-### Initial Model Training: 
-
 For training an iterative model, see the [IC2E tutorial](https://github.com/deltasherlock/praxi/wiki/IC2E-Tutorial). 
