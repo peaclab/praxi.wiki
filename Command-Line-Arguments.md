@@ -29,4 +29,5 @@ This file has a lot more options to play with. The command line flag options are
 * -i
     * raise this flag if you are performing an iterative experiment; the model file and classifier instance will be saved (in .vw and .p files, respectively) to the working directory (**iterative testing not currently supported for multilabel experiments**) 
 * -p [classifier file name]
-    * use this flag to provide a previous model to be incrementally trained (use with -i)
+    * use this flag to provide a previous model to be incrementally trained 
+Note: iterative training will occur with both the `-i` 
