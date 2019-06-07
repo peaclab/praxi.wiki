@@ -46,11 +46,7 @@ We will look at how to perform single label experiments both with and without cr
 * The desired number of folds
 * (Optional) output directory
 
-All of these can be specified in main.py through command line flags (more [here](https://github.com/deltasherlock/praxi/wiki/Command-Line-Arguments)). Let's try running a single-label experiment with 4-fold cross validation. We will use the directory in `demo_tagsets` called `sl_train_tag`. This directory contains 20 tagset examples of each of 50 different common applications (1000 tagsets in total). First, let's create an output directory for the results:
-
-    mkdir results
-
-Now we are ready to run the experiment:
+All of these can be specified in main.py through command line flags (more [here](https://github.com/deltasherlock/praxi/wiki/Command-Line-Arguments)). Let's try running a single-label experiment with 4-fold cross validation. We will use the directory in `demo_tagsets` called `sl_train_tag`. This directory contains 20 tagset examples of each of 50 different common applications (1000 tagsets in total). We will send the output to the `results directory`. To run the experiment, type:
 
     ./demo_main.py -t demo_tagsets/sl_train_tag -o results -n 4
 
@@ -63,6 +59,7 @@ Running this command will generate three files in the `/results` directory. The 
     F1 SCORE : 0.989 weighted
     PRECISION: 0.991 weighted
     RECALL   : 0.989 weighted
+    *(results may differ slightly)
 
 Precision, recall and F1 score are standard performance metrics used to evaluate machine learning models. You can read more about precision and recall [here](https://en.wikipedia.org/wiki/Precision_and_recall) and F1 score [here](https://en.wikipedia.org/wiki/F1_score). 
 
@@ -70,7 +67,7 @@ The final file that you will find in the results directory is [pickle](https://d
 
 Now let's try an experiment without cross validation: something that is more likely to occur in real-world usage of Praxi. The arguments we will use are pretty similar, and we will save the results to the same directory as before: 
 
-    ./demo_main.py -t demo_tagsets/sl_train_tag -s demo_tagsets/sl_test_tag -s -o results 
+    ./demo_main.py -t demo_tagsets/sl_train_tag -s demo_tagsets/sl_test_tag -o results 
 
 In your `results` directory there should be three more new files: `praxi_exp-1.log`, `single_exp_summary-0.txt`, and `single_test-1.p`. These files contain essentially the same information as a cross validation experiment. The only difference is that the testing data is never used for testing, so there is only one instance of the testing/training process. Consequently, the performance metrics are from that single trial instead of being the average of several trials. As we can see from the results: 
 
@@ -137,76 +134,4 @@ The final topic we will cover is iterative training. Iterative training is inval
 
 ### Initial Model Training: 
 
-To illustrate the utility of iterative testing, we will train our initial iterative model with examples of 47 out of the 50 applications in the single label training (`sl_train`) directory. All examples of `zsh`, `marisa`, and `wordpress` will be removed. We will then test it on the original single label testing data and see that it will have problems identifying any examples of the three applications we removed from the training set. 
-
-We will only be performing a field test for this part of the demo.
-
-To save a model, you just need to include the `-i` flag when you run the experiment. We will also add -l, which prints every missed label and what it was supposed to be to the terminal. Let's create this model and run it against our original testing data:
-
-    ./demo_main.py -t demo_tagsets/iter_init -s demo_tagsets/sl_test_tag -o results -i -l
-
-We see the following printed to the terminal:
-
-    Misclassified labels:
-    label: zsh prediction: lynx
-    label: marisa prediction: tree
-    label: marisa prediction: powertop
-    label: marisa prediction: tree
-    label: zsh prediction: lynx
-    label: zsh prediction: lynx
-    label: wordpress prediction: nmap
-    label: marisa prediction: powertop
-    label: wordpress prediction: nmap
-    label: wordpress prediction: nmap
-    label: wordpress prediction: nmap
-    label: zsh prediction: lynx
-    label: wordpress prediction: nmap
-    label: marisa prediction: tree
-    label: zsh prediction: lynx
-
-As we expected, the model was unable to correctly identify any instances of the applications we did not provide examples of. 
-
-Now let's look at what the program actually did. There should be  two new files in the `demo` folder, your current working directory. One of these is `it_model.vw`, which contains the binary for the trained VW model, and the other is `it_model.p`, which contains  information necessary to continue training this model, such as previously seen labels. These files will be important in the next step of iterative training. 
-
-If we look at our iterative result summary (`iter_exp_summary-0.txt`) in the `results/` directory:
-
-    SINGLE LABEL EXPERIMENTAL REPORT:
-    Generated Mon Jun  3 13:40:15 2019
-
-    LABEL COUNT: 50
-
-    EXPERIMENT WITH 250 TEST CHANGESETS
-    F1 SCORE : 0.919 weighted
-    PRECISION: 0.907 weighted
-    RECALL   : 0.940 weighted
-
-    Preds: 250
-    Hits: 235
-    Misses: 15
-
-Here we can see we indeed mislabeled 15 tagsets. Now let's see if we can improve our model so it can correctly identify `zsh`, `marisa`, and `wordpress`.
-
-### Retraining with Additional Data
-We will retrain our original model using the changesets in `iter_add/` (5 examples each of `zsh`, `marisa`, and `wordpress`). The `-p` argument allows us to pass in a previously trained model to iteratively train.
-
-    ./demo_main.py -t demo_tagsets/iter_add -s demo_tagsets/sl_test_tag -o results -i -p it_model.p
-
-Now when we look at the prediction results (`iter_exp_summary-1.txt`):
-
-    SINGLE LABEL EXPERIMENTAL REPORT:
-    Generated Mon Jun  3 13:57:19 2019
-
-    LABEL COUNT: 50
-
-    EXPERIMENT WITH 250 TEST CHANGESETS
-    F1 SCORE : 1.000 weighted
-    PRECISION: 1.000 weighted
-    RECALL   : 1.000 weighted
-
-    Preds: 250
-    Hits: 250
-    Misses: 0
-
-We can see that our model was able to correctly identify all of the tagsets! 
-
-Congratulations, you have completed this tutorial! :)
+For training an iterative model, see the [IC2E tutorial](https://github.com/deltasherlock/praxi/wiki/IC2E-Tutorial). 
