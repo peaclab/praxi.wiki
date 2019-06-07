@@ -29,7 +29,7 @@ The initial tagsets we will be training on are contained in `demo_tagsets/iter_i
     ls demo_tagsets/iter_init/*marisa*
     ls demo_tagsets/iter_init/*wordpress*
 
-We will see there are no example tagsets of any of these applications. Thus, we will expect a model trained with these data to not be able to accurately predict labels for test tagsets for any of these three applications. Let's verify this expectation. We will test our model on the tagsets located in the directory ``. If we run the same command as before to check for instances of our three programs of interest:
+We will see there are no example tagsets of any of these applications. Thus, we will expect a model trained with these data to not be able to accurately predict labels for test tagsets for any of these three applications. Let's verify this expectation. We will test our model on the tagsets located in the directory ``. If we run the same command as before on our test directory to check for instances of our three programs of interest:
 
     ls demo_tagsets/sl_test_tag/zsh*
 
@@ -76,13 +76,13 @@ The following should have printed to the terminal:
     label: marisa prediction: tree
     label: zsh prediction: lynx
 
-A warning will also print because the program tried to calculate performance statistics with inefficient data from the three applications that were never predicted. 
+A warning will also print because the program tried to calculate performance statistics with inefficient data from the three applications that were never predicted since our model was not trained on them. 
 
 The information about what labels we missed is useful, but to get a complete picture of how the model performed, we should look in the `results` folder.
 
     cd results 
 
-This directory will now contain three files: `iter_exp_summary-0.txt`, `iterative_test-0.p`, and `praxi_exp-0.log`. The `iter_exp_summary-0.txt` contains performance statistics for the testing of the model that we performed:
+This directory will now contain three files: `iter_exp_summary-0.txt`, `iterative_test-0.p`, and `praxi_exp-0.log`. The `iter_exp_summary-0.txt` contains performance statistics for the testing of the model that we performed by typing `less iter_exp_summary-0.txt`:
 
     ITERATIVE EXPERIMENTAL REPORT:
     Generated Wed Jun  5 11:32:08 2019
@@ -98,20 +98,20 @@ This directory will now contain three files: `iter_exp_summary-0.txt`, `iterativ
     Hits: 235
     Misses: 15
 
-Precision, recall and F1 score are standard performance metrics used to evaluate machine learning models. You can read more about precision and recall [here](https://en.wikipedia.org/wiki/Precision_and_recall) and F1 score [here](https://en.wikipedia.org/wiki/F1_score). 
+Precision, recall and F1 score are standard performance metrics used to evaluate machine learning models. You can read more about precision and recall [here](https://en.wikipedia.org/wiki/Precision_and_recall) and F1 score [here](https://en.wikipedia.org/wiki/F1_score). Hit `q` to exit this view. 
 
-The `iterative_test-0.p` file is a [pickle](https://docs.python.org/3/library/pickle.html) file containing a list of tuples holding the true and predicted labels for the test tagsets. 
+The `iterative_test-0.p` file is a [pickle](https://docs.python.org/3/library/pickle.html) file containing a list of tuples holding the true and predicted labels for the test tagsets, and `praxi_exp-0.log` is a log file containing runtime comments generated while the program was running. The file you just generated contains nothing since the default verbosity of log messages only includes warn and error messages, which did not occur. For more detailed logs, include the flag -v when you run demo_main.py. 
 
-Finally, `praxi_exp-0.log` is a log file containing runtime comments generated while the program was running. The file you just generated contains nothing since the default verbosity of log messages only includes warn and error messages, which did not occur. For more detailed logs, include the flag -v when you run demo_main.py. 
-
-Since this model is unable to identify instances of `zsh`, `marisa`, or `wordpress`, it will not be very useful in solving our problem. Let's see what we can do to make our model more effective. 
+Since this model is unable to identify instances of `zsh`, `marisa`, or `wordpress`, it will not be very useful in solving our problem. Let's see what we can do to make our model more effective. Return to the `demo` folder before moving on by typing `cd ..`.
 
 ## Recording a Changeset 
 What we need to do is provide our model with examples of the applications `zsh`, `marisa`, and `wordpress` so it will be able to subsequently recognize them. Let's try making one ourselves. We will record a changeset during the download of `zsh` and then use it (along with some others) to retrain our model.
 
 Open up a second terminal (we will need both for the recording process). We will put our new changeset in the directory `new_changesets`, which already has some examples of our three apps of interest. Run the following command: 
 
-    ./cs_rec.py -t new_changesets -l test
+    ./cs_rec.py -t new_changesets -l zsh
+
+If you get a permissions error, run `sudo su` and then try the following command again. Now you will be running as root.  
 
 The argument `-t` is the directory in which you would like to save the new changeset and the `-l` argument is the label you will assign to it. You should now see the following printed to the terminal:
 
@@ -122,21 +122,23 @@ Now switch to the other terminal and install `zsh` with the following command:
 
     sudo apt install zsh
 
-Once the installation has finished, go back to the other terminal and hit `enter`. This will end the recording and save the changeset file to the `new_changesets` folder. If you look in the folder, you will see our new changeset named `zsh-0.txt`. Let's quickly change the naming conventions so it will look more like the others (specifically, we should give it a unique ID).
+Once the installation has finished, go back to the other terminal and hit `enter`. This will end the recording and save the changeset file to the `new_changesets` folder. (If you ran as root, type `exit` before you continue). If you look in the folder (`cd demo_changesets/new_changesets`), you will see our new changeset named `zsh-0.txt`. Let's quickly change the naming conventions so it will look more like the others (specifically, we should give it a unique ID).
 
-    cp zsh-0.txt zsh.11111.yaml
+    mv zsh-0.txt zsh.11111.yaml
 
-Now we have the changesets we need to retrain our model. 
+Now we have the changesets we need to retrain our model. Return to the `demo` directory before continuing (`cd ../..`).
 
 ## Converting to Tagsets
-However, we first need to convert our changesets into tagsets, the format accepted by the machine learning tool VW. We will use the `tagset_gen.py` file to convert all of the changesets in `new_changesets` to the currently empty directory `demo_tagsets/init_add`. To do this, run:
+We now need to convert our changesets into tagsets, the format accepted by the machine learning tool VW. We will use the `tagset_gen.py` file to convert all of the changesets in `new_changesets` to the currently empty directory `demo_tagsets/init_add`. To do this, run:
 
-    ./tagset_gen.py -c new_changesets -t demo_tagsets/iter_add
+    ./tagset_gen.py -c demo_changesets/new_changesets -t demo_tagsets/iter_add
+
+You can confirmed this worked by running `ls demo_tagsets/iter_add/`. There should be 61 tagsets (and one log file) with examples of `marisa`, `wordpress`, and `zsh`.
 
 ## Retraining our Model
-We are finally ready to retrain our model. We will use the tagsets in `iter_add/` (5 examples each of `zsh`, `marisa`, and `wordpress`). The `-p` argument allows us to pass in a previously trained model to iteratively train.
+We are finally ready to retrain our model. We will use the tagsets in `iter_add/` for training. The `-p` argument allows us to pass in a previously trained model to iteratively train.
 
-    ./demo_main.py -t demo_tagsets/iter_add -s demo_tagsets/sl_test_tag -o results -i -p it_model.p
+    ./demo_main.py -t demo_tagsets/iter_add -s demo_tagsets/sl_test_tag -o results -p iter_model.p
 
 Now when we look at the prediction results (`iter_exp_summary-1.txt`):
 
