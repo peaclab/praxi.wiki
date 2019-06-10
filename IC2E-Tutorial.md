@@ -38,6 +38,13 @@ Once the installation has finished, go back to the other terminal and hit `enter
 
 You've successfully recorded a changeset!
 
+## Converting Changesets to Tagsets
+Now that you know how to record changesets, the next step is to understand how to convert them to tagsets, the format accepted by the machine learning tool VW. We will use the `tagset_gen.py` file to convert all of the changesets in `demo_changesets/new_changesets` to the currently empty directory `demo_tagsets/init_add`. To do this, run:
+
+    ./tagset_gen.py -c demo_changesets/new_changesets -t demo_tagsets/iter_add
+
+You can confirmed this worked by running `ls demo_tagsets/iter_add/`. There should be 60 tagsets (and one log file) with examples of `marisa`, `wordpress`, and `zsh`.
+
 ## Training Your First Model
 Say you are tasked with maintaining the efficiency of security of a cloud server and you discover that the newest versions of `zsh`, `marisa`, and `wordpress`, three very common applications, contain bugs resulting in a security vulnerabilities. You need to be able to detect if a VM on the server installs one of these programs so you take measures to neutralize the threat. Luckily, Praxi can make this process simple.
 
@@ -124,17 +131,10 @@ The `iterative_test-0.p` file is a [pickle](https://docs.python.org/3/library/pi
 
 Since this model is unable to identify instances of `zsh`, `marisa`, or `wordpress`, it will not be very useful in solving our problem. Let's see what we can do to make our model more effective. Return to the `demo` folder before moving on by typing `cd ..`.
 
-## Converting to Tagsets
-What we need to do is provide our model with examples of the applications `zsh`, `marisa`, and `wordpress` so it will be able to subsequently recognize them. We have provided some in the directory `demo_changesets/new_changesets`. If we train the model with these examples, it should be able to recognize the three apps. 
-
-In order to do this we first need to convert our changesets into tagsets, the format accepted by the machine learning tool VW. We will use the `tagset_gen.py` file to convert all of the changesets in `new_changesets` to the currently empty directory `demo_tagsets/init_add`. To do this, run:
-
-    ./tagset_gen.py -c demo_changesets/new_changesets -t demo_tagsets/iter_add
-
-You can confirmed this worked by running `ls demo_tagsets/iter_add/`. There should be 60 tagsets (and one log file) with examples of `marisa`, `wordpress`, and `zsh`.
-
 ## Retraining our Model
-We are finally ready to retrain our model. We will use the tagsets in `iter_add/` for training. The `-p` argument allows us to pass in a previously trained model to iteratively train.
+In order to retrain our model to effectively classify instances of `zsh`, `marisa`, and `wordpress`, we need to supply it with examples of the applications. We have provided some in the directory of tagsets we generated earlier in the tutorial, `demo_tagsets/iter_add`. If we train the model with these examples, it should be able to recognize the three apps. 
+
+The `-p` argument allows us to pass in a previously trained model to iteratively train. Run the following command:
 
     ./demo_main.py -t demo_tagsets/iter_add -s demo_tagsets/sl_test_tag -o results -p iter_model.p
 
