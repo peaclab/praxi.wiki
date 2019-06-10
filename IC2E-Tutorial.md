@@ -15,6 +15,10 @@ The next step is to convert these changesets to **tagsets** using a module calle
 Once the labeled tagsets are generated, they can be passed into VW to train a model, and the accuracy of this model can be evaluated by testing how well it does predicting the labels of another set of tagsets on which it is not trained. 
 
 ## Recording a Changeset
+Before we continue, run the following in the terminal to make sure you are in the proper directory. 
+
+    cd ~/praxi/demo
+
 First let's just try recording a changeset using the `cs_rec.py` file you will find in the `demo` directory. We will record the installation of the python package `pandas`
 
 Open up a second terminal (we will need two for the recording process). We will put our new changeset in our working directory. Run the following command: 
@@ -38,10 +42,6 @@ You've successfully recorded a changeset!
 Say you are tasked with maintaining the efficiency of security of a cloud server and you discover that the newest versions of `zsh`, `marisa`, and `wordpress`, three very common applications, contain bugs resulting in a security vulnerabilities. You need to be able to detect if a VM on the server installs one of these programs so you take measures to neutralize the threat. Luckily, Praxi can make this process simple.
 
 Let's jump right in and train our first model. We have provided a few directories containing tagsets that we will work with. We will be training an iterative model. Iterative training is invaluable extremely useful because it eliminates the need to retrain a model from scratch every time you want to add new data. A model can be saved to a file and then retrained with additional examples at any point. 
-
-Before we continue, run the following in the terminal to make sure you are in the proper directory. 
-
-    cd ~/praxi/demo
 
 The initial tagsets we will be training on are contained in `demo_tagsets/iter_init`. If we list the contents of that directory searching specifically for `zsh`, `marisa`, and `wordpress`:
 
