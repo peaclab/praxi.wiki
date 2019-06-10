@@ -48,7 +48,7 @@ You can confirmed this worked by running `ls demo_tagsets/iter_add/`. There shou
 ## Training Your First Model
 Say you are tasked with maintaining the efficiency of security of a cloud server and you discover that the newest versions of `zsh`, `marisa`, and `wordpress`, three very common applications, contain bugs resulting in a security vulnerabilities. You need to be able to detect if a VM on the server installs one of these programs so you take measures to neutralize the threat. Luckily, Praxi can make this process simple.
 
-Let's jump right in and train our first model. We have provided a few directories containing tagsets that we will work with. We will be training an iterative model. Iterative training is invaluable extremely useful because it eliminates the need to retrain a model from scratch every time you want to add new data. A model can be saved to a file and then retrained with additional examples at any point. 
+Let's jump right in and train our first model. We have provided a few directories containing tagsets that we will work with. We will be training an iterative model. Iterative training is extremely useful because it eliminates the need to retrain a model from scratch every time you want to add new data. A model can be saved to a file and then retrained with additional examples at any point. 
 
 The initial tagsets we will be training on are contained in `demo_tagsets/iter_init`. If we list the contents of that directory searching specifically for `zsh`, `marisa`, and `wordpress`:
 
