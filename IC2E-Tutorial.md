@@ -1,8 +1,8 @@
 # Welcome to the IC2E Praxi Tutorial
 In this tutorial, we will see a glimpse of how Praxi can be useful in cloud analytics. We will cover the following topics:
 * **Recording a Changeset**
-* **Training, Testing and Saving a Model**
 * **Converting Changesets to Tagsets**
+* **Training, Testing and Saving a Model**
 * **Iteratively Training an Existing Model**
 
 **Note**: This brief tutorial is intended to provide you with a brief overview of the tools that Praxi offers. For a more in-depth look, see the [comprehensive tutorial](https://github.com/deltasherlock/praxi/wiki/Comprehensive-Tutorial).
