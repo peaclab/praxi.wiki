@@ -1,7 +1,7 @@
 # Welcome to the IC2E Praxi Tutorial
 In this tutorial, we will see a glimpse of how Praxi can be useful in cloud analytics. We will cover the following topics:
-* **Training, Testing and Saving a Model**
 * **Recording a Changeset**
+* **Training, Testing and Saving a Model**
 * **Converting Changesets to Tagsets**
 * **Iteratively Training an Existing Model**
 
@@ -13,6 +13,26 @@ If you've read the [home](https://github.com/deltasherlock/praxi/wiki) page of t
 The next step is to convert these changesets to **tagsets** using a module called [Columbus](https://ieeexplore.ieee.org/document/7923788). Tagsets are the objects that are actually used in the testing and training of the machine learning algorithm [Vowpal Wabbit](https://github.com/VowpalWabbit/vowpal_wabbit/wiki) (VW), which Praxi uses to develop its models. Instead of containing filepaths for every file added/modified during an installations as changesets do, tagsets hold a tokenized list of all the directory and filenames of which each file path consists. 
 
 Once the labeled tagsets are generated, they can be passed into VW to train a model, and the accuracy of this model can be evaluated by testing how well it does predicting the labels of another set of tagsets on which it is not trained. 
+
+## Recording a Changeset
+First let's just try recording a changeset using the `cs_rec.py` file you will find in the `demo` directory. We will record the installation of the python package `pandas`
+
+Open up a second terminal (we will need two for the recording process). We will put our new changeset in our working directory. Run the following command: 
+
+    ./cs_rec.py -t . -l pandas
+
+The argument `-t` is the directory in which you would like to save the new changeset and the `-l` argument is the label you will assign to it. You should now see the following printed to the terminal:
+
+    Recording started
+    Press Enter to continue...
+
+Now switch to the other terminal and install `pandas` with the following command:
+
+    pip install pandas
+
+Once the installation has finished, go back to the other terminal and hit `enter`. This will end the recording and save the changeset file to the `demo` directory. If you type `ls`, you will see our new changeset named `pandas-0.yaml`. 
+
+You've successfully recorded a changeset!
 
 ## Training Your First Model
 Say you are tasked with maintaining the efficiency of security of a cloud server and you discover that the newest versions of `zsh`, `marisa`, and `wordpress`, three very common applications, contain bugs resulting in a security vulnerabilities. You need to be able to detect if a VM on the server installs one of these programs so you take measures to neutralize the threat. Luckily, Praxi can make this process simple.
@@ -104,36 +124,14 @@ The `iterative_test-0.p` file is a [pickle](https://docs.python.org/3/library/pi
 
 Since this model is unable to identify instances of `zsh`, `marisa`, or `wordpress`, it will not be very useful in solving our problem. Let's see what we can do to make our model more effective. Return to the `demo` folder before moving on by typing `cd ..`.
 
-## Recording a Changeset 
-What we need to do is provide our model with examples of the applications `zsh`, `marisa`, and `wordpress` so it will be able to subsequently recognize them. Let's try making one ourselves. We will record a changeset during the download of `zsh` and then use it (along with some others) to retrain our model.
-
-Open up a second terminal (we will need both for the recording process). We will put our new changeset in the directory `new_changesets`, which already has some examples of our three apps of interest. Run the following command: 
-
-    ./cs_rec.py -t new_changesets -l zsh
-
-If you get a permissions error, run `sudo su` and then try the following command again. Now you will be running as root.  
-
-The argument `-t` is the directory in which you would like to save the new changeset and the `-l` argument is the label you will assign to it. You should now see the following printed to the terminal:
-
-    Recording started
-    Press Enter to continue...
-
-Now switch to the other terminal and install `zsh` with the following command:
-
-    sudo apt install zsh
-
-Once the installation has finished, go back to the other terminal and hit `enter`. This will end the recording and save the changeset file to the `new_changesets` folder. (If you ran as root, type `exit` before you continue). If you look in the folder (`cd demo_changesets/new_changesets`), you will see our new changeset named `zsh-0.txt`. Let's quickly change the naming conventions so it will look more like the others (specifically, we should give it a unique ID).
-
-    mv zsh-0.txt zsh.11111.yaml
-
-Now we have the changesets we need to retrain our model. Return to the `demo` directory before continuing (`cd ../..`).
-
 ## Converting to Tagsets
-We now need to convert our changesets into tagsets, the format accepted by the machine learning tool VW. We will use the `tagset_gen.py` file to convert all of the changesets in `new_changesets` to the currently empty directory `demo_tagsets/init_add`. To do this, run:
+What we need to do is provide our model with examples of the applications `zsh`, `marisa`, and `wordpress` so it will be able to subsequently recognize them. We have provided some in the directory `demo_changesets/new_changesets`. If we train the model with these examples, it should be able to recognize the three apps. 
+
+In order to do this we first need to convert our changesets into tagsets, the format accepted by the machine learning tool VW. We will use the `tagset_gen.py` file to convert all of the changesets in `new_changesets` to the currently empty directory `demo_tagsets/init_add`. To do this, run:
 
     ./tagset_gen.py -c demo_changesets/new_changesets -t demo_tagsets/iter_add
 
-You can confirmed this worked by running `ls demo_tagsets/iter_add/`. There should be 61 tagsets (and one log file) with examples of `marisa`, `wordpress`, and `zsh`.
+You can confirmed this worked by running `ls demo_tagsets/iter_add/`. There should be 60 tagsets (and one log file) with examples of `marisa`, `wordpress`, and `zsh`.
 
 ## Retraining our Model
 We are finally ready to retrain our model. We will use the tagsets in `iter_add/` for training. The `-p` argument allows us to pass in a previously trained model to iteratively train.
