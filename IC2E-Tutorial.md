@@ -43,7 +43,7 @@ Now that you know how to record changesets, the next step is to understand how t
 
     ./tagset_gen.py -c demo_changesets/new_changesets -t demo_tagsets/iter_add
 
-You can confirmed this worked by running `ls demo_tagsets/iter_add/`. There should be 60 tagsets (and one log file) with examples of `marisa`, `wordpress`, and `zsh`.
+You can confirmed this worked by running `ls demo_tagsets/iter_add/`. There should be 60 tagsets (and one log file) with examples of `marisa`, `wordpress`, and `zsh`. We will need these later in the tutorial.
 
 ## Training Your First Model
 Say you are tasked with maintaining the efficiency of security of a cloud server and you discover that the newest versions of `zsh`, `marisa`, and `wordpress`, three very common applications, contain bugs resulting in a security vulnerabilities. You need to be able to detect if a VM on the server installs one of these programs so you take measures to neutralize the threat. Luckily, Praxi can make this process simple.
