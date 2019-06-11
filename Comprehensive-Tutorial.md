@@ -47,13 +47,13 @@ Let's try this. In the `praxi` directory, there is a directory called `demo_chan
 
     ls demo_changesets/
 
-we see it contains `ml_test`, `ml_train`, `sl_test`, and `sl_train`. Let's convert the 250 changesets in `sl_test` to tagsets in a new directory we will call `sl_test_tags`. Create the desired target directory in the `demo` directory.
+we see it contains `ml_test`, `ml_train`, `sl_test`, `sl_train`, and `new_changesets`. Let's convert the 250 changesets in `sl_train` to tagsets in a new directory called 'sl_test_tags'.
 
     mkdir sl_test_tags
 
 Now you are ready to run the `./tagset_gen.py` command:
 
-    ./tagset_gen.py -t demo_changesets/sl_test -c sl_test_tags
+    ./tagset_gen.py -c demo_changesets/sl_train -t sl_test_tags
 
 If you look in the `sl_test_tags` directory now, it will have 250 tagsets. Their names are identical the names of the changesets to which they correspond except they have a `.tag` extension instead of a `.yaml`. You've successfully created your first tagsets!
 
@@ -67,7 +67,7 @@ All of these can be specified in main.py through command line flags (more [here]
 
     ./demo_main.py -t demo_tagsets/sl_train_tag -o results -n 4
 
-Running this command will generate three files in the `/results` directory. The first, `praxi_exp-0.log`, is a log file containing runtime comments generated while the program was running. The file you just generated contains nothing since the default verbosity of log messages only includes warn and error messages, which did not occur. For more detailed logs, include the flag `-v` when you run demo_main.py. The next file you will notice in the results directory is `single_exp_cv_summary-0.txt`. This contains the statistics detailing how well Praxi did in identifying the test labels:
+Running this command will generate three files in the `/results` directory. The first, `praxi_exp-0.log`, is a log file containing runtime comments generated while the program was running. The log file you just generated contains nothing since the default verbosity of log messages only includes warn and error messages, which did not occur. For more detailed logs, include the flag `-v` when you run demo_main.py. The next file you will notice in the results directory is `single_exp_cv_summary-0.txt`. This contains the statistics detailing how well Praxi did in identifying the test labels:
 
     SINGLE LABEL EXPERIMENTAL REPORT:
     Generated Fri May 31 16:06:27 2019
@@ -80,13 +80,13 @@ Running this command will generate three files in the `/results` directory. The 
 
 Precision, recall and F1 score are standard performance metrics used to evaluate machine learning models. You can read more about precision and recall [here](https://en.wikipedia.org/wiki/Precision_and_recall) and F1 score [here](https://en.wikipedia.org/wiki/F1_score). 
 
-The final file that you will find in the results directory is [pickle](https://docs.python.org/3/library/pickle.html) file called `single_test-0.p`. This contains 4 lists of tuples, one for each fold, containing the true and predicted list of labels for that fold. 
+The final file that you will find in the results directory is a [pickle](https://docs.python.org/3/library/pickle.html) file called `single_test-0.p`. This contains 4 lists of tuples, one for each fold, containing the true and predicted list of labels for that fold. 
 
 Now let's try an experiment without cross validation: something that is more likely to occur in real-world usage of Praxi. The arguments we will use are pretty similar, and we will save the results to the same directory as before: 
 
     ./demo_main.py -t demo_tagsets/sl_train_tag -s demo_tagsets/sl_test_tag -o results 
 
-In your `results` directory there should be three more new files: `praxi_exp-1.log`, `single_exp_summary-0.txt`, and `single_test-1.p`. These files contain essentially the same information as a cross validation experiment. The only difference is that the testing data is never used for testing, so there is only one instance of the testing/training process. Consequently, the performance metrics are from that single trial instead of being the average of several trials. As we can see from the results: 
+In your `results` directory there should be three more new files: `praxi_exp-1.log`, `single_exp_summary-0.txt`, and `single_test-1.p`. These files contain essentially the same information as a cross validation experiment. The only difference is that the training data is never used for testing, so there is only one instance of the testing/training process. Consequently, the performance metrics are from that single trial instead of being the average of several trials. As we can see from the results: 
 
     SINGLE LABEL EXPERIMENTAL REPORT:
     Generated Mon Jun  3 09:24:14 2019
@@ -103,7 +103,7 @@ In your `results` directory there should be three more new files: `praxi_exp-1.l
 This experiment has an F1 score of 1.00, meaning it correctly predicted the label of every single changeset. The reason for the increased accuracy of the model is the increased size of the training set. In the cross validation experiments, since the training tagsets are being partitioned into four folds, each trial runs with 750 training tagsets and 250 testing tagsets. However, in this new experiment, all 1000 tagsets in the training directory are used for training, allowing the VW model to make more accurate predictions. 
 
 ## Multi-label Experiments
-Now that you have mastered single-label experiments, let's see what we can do with multiple labels. In practice, it is likely that the changesets that Praxi will for training as well as those it will try to identify may contain filesystem changes containing multiple installations. Consequently, Praxi has functionality to work with these types of changesets. We will again perform an experiment with cross validation as well as one without. 
+Now that you have mastered single-label experiments, let's see what we can do with multiple labels. In practice, it is likely that the changesets that Praxi will use for training as well as those it will try to identify may include filesystem changes containing multiple installations. Consequently, Praxi has functionality to work with these types of changesets. We will again perform an experiment with cross validation as well as one without. 
 
 For the cross validation experiment, we will provide the program with a training directory, a result directory, and the number of folds desired. In addition, we will indicate that we are running a multi-label experiment with the `-m` flag (for a comprehensive guide to command line flags see [this](https://github.com/deltasherlock/praxi/wiki/Command-Line-Arguments) page). 
 
@@ -121,7 +121,7 @@ We obtain three files in our directory as before: a log file, a pickle file, and
     PRECISION: 0.811 weighted
     RECALL   : 0.791 weighted
 
-It is clear that the multi-label classifications are significantly less accurate than the single label were. This is largely due to the limited number of changesets used in training for the sake of cutting down runtime. In addition, the arguments to Vowpal Wabbit were not optimized for multi-label experiments. Tweaking the parameters and passing them in with the -w argument could help. Another way to improve the performance of multi-label classification include providing single label training changesets. These will provide cleaner examples that will help the model pick out specific applications. The fact that our model was trained on multi-label changesets definitely contributed to its relatively low accuracy. 
+It is clear that the multi-label classifications are significantly less accurate than the single label were. This is largely due to the limited number of changesets used in training for the sake of cutting down runtime. In addition, the arguments to Vowpal Wabbit were not optimized for multi-label experiments. Tweaking the parameters and passing them in with the -w argument could help. Another way to improve the performance of multi-label classification include providing single label training changesets. These will provide cleaner examples that will help the model pick out specific applications. The fact that our model was trained only on multi-label changesets definitely contributed to its relatively low accuracy. 
 
 We can also perform field tests on multi-label changesets. To try this yourself, run the following:
 
