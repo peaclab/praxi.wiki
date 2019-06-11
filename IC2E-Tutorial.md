@@ -5,7 +5,7 @@ In this tutorial, we will see a glimpse of how Praxi can be useful in cloud anal
 * **Training, Testing and Saving a Model**
 * **Iteratively Training an Existing Model**
 
-**Note**: This brief tutorial is intended to provide you with a brief overview of the tools that Praxi offers. For a more in-depth look, see the [comprehensive tutorial](https://github.com/deltasherlock/praxi/wiki/Comprehensive-Tutorial).
+**Note**: This brief tutorial is intended to provide you with a overview of the tools that Praxi offers. For a more in-depth look, see the [comprehensive tutorial](https://github.com/deltasherlock/praxi/wiki/Comprehensive-Tutorial).
 
 ## Quick Workflow Overview 
 If you've read the [home](https://github.com/deltasherlock/praxi/wiki) page of this wiki, you will likely remember that Praxi identifies software by first recording **changesets**, lists of file paths representing every file that is created, modified, or deleted during a certain time period. To generate relevant training data, we record changesets during the download of specific programs and then label them with the program name (for more information on changesets, see [this](https://github.com/deltasherlock/praxi/wiki/Tutorial:-Changeset-Information) page). 
@@ -157,4 +157,3 @@ Now when we look at the prediction results (`iter_exp_summary-1.txt`):
 We can see that our model was able to correctly identify all of the tagsets! So, by retraining our initial model on examples of `zsh`, `marisa`, and `wordpress`, we improved its ability to identify these three applications when tested. 
 
 Congratulations, you have completed this tutorial! :)
-
