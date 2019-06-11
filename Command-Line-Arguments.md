@@ -1,19 +1,26 @@
+## Recording Changesets: cs_rec.py
+The following command line flags are available: 
+* -t [directory path]
+    * path to target directory 
+* -l [label]
+    * desired changeset label
+
 ## Generating Tagsets: tagset_gen.py
 The tagset generation file has the following command line options:
 * -c  [directory path]
-    * changeset directory (**REQUIRED**)
+    * path to changeset directory (**REQUIRED**)
 * -t [directory path]
-    * desired tagset directory (creates a directory in the working directory by default)
+    * path to desired tagset directory (creates a directory in the working directory by default)
 
 ## Running Experiments: main.py
 
 This file has a lot more options to play with. The command line flag options are as follows: 
 * -t  [directory path]
-    * training data directory
+    * path to training data directory
 * -s [directory path]
-    * testing data directory (**note that Praxi does not expect a testing directory when performing cross validation experiments**)
+    * path to testing data directory (**note that Praxi does not expect a testing directory when performing cross validation experiments**)
 * -o [directory path]
-    * desired output directory (default provided)
+    * path to desired output directory (default provided)
 * -w “args”
     * Vowpal Wabbit arguments (default provided)
 * -m/--multi
