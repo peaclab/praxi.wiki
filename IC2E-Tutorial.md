@@ -19,7 +19,7 @@ Before we continue, run the following in the terminal to make sure you are in th
 
     cd ~/praxi/demo
 
-First let's just try recording a changeset using the `cs_rec.py` file you will find in the `demo` directory. We will record the installation of the python package `pandas`
+First let's just try recording a changeset using the `cs_rec.py` file you will find in the `demo` directory. We will record the installation of the python package `pandas`.
 
 Open up a second terminal (we will need two for the recording process). We will put our new changeset in our working directory. Run the following command: 
 
@@ -36,19 +36,19 @@ Now switch to the other terminal and install `pandas` with the following command
 
 Once the installation has finished, go back to the other terminal and hit `enter`. This will end the recording and save the changeset file to the `demo` directory. If you type `ls`, you will see our new changeset named `pandas-0.yaml`. 
 
-You've successfully recorded a changeset!
+You've successfully recorded a changeset! In practice, this process would be automated, but this is the basic process through which each automated changeset recording is completed. 
 
 ## Converting Changesets to Tagsets
-Now that you know how to record changesets, the next step is to understand how to convert them to tagsets, the format accepted by the machine learning tool VW. We will use the `tagset_gen.py` file to convert all of the changesets in `demo_changesets/new_changesets` to the currently empty directory `demo_tagsets/init_add`. To do this, run:
+Now that you know how to record changesets, the next step is to understand how to convert them to tagsets, the format accepted by the machine learning tool VW. We will use the `tagset_gen.py` file to convert all of the changesets in `demo_changesets/new_changesets` to the currently empty directory `demo_tagsets/new_tagsets`. To do this, run:
 
-    ./tagset_gen.py -c demo_changesets/new_changesets -t demo_tagsets/iter_add
+    ./tagset_gen.py -c demo_changesets/new_changesets -t demo_tagsets/new_tagsets
 
-You can confirmed this worked by running `ls demo_tagsets/iter_add/`. There should be 60 tagsets (and one log file) with examples of `marisa`, `wordpress`, and `zsh`. We will need these later in the tutorial.
+You can confirmed this worked by running `ls demo_tagsets/new_tagsets/`. There should be 60 tagsets (and one log file) with examples of `marisa`, `wordpress`, and `zsh`. Each one contains a dictionary storing the label for the tagset and a list of every tag and its frequency. We will come back to these tagsets later in the tutorial.
 
 ## Training Your First Model
-Say you are tasked with maintaining the efficiency of security of a cloud server and you discover that the newest versions of `zsh`, `marisa`, and `wordpress`, three very common applications, contain bugs resulting in a security vulnerabilities. You need to be able to detect if a VM on the server installs one of these programs so you take measures to neutralize the threat. Luckily, Praxi can make this process simple.
+Say you are tasked with maintaining the efficiency and security of a cloud server and you discover that the newest versions of `zsh`, `marisa`, and `wordpress`, three very common applications, contain bugs resulting in security vulnerabilities. You need to be able to detect if a VM on the server installs one of these programs so you can take measures to neutralize the threat. Luckily, Praxi can make this process simple.
 
-Let's jump right in and train our first model. We have provided a few directories containing tagsets that we will work with. We will be training an iterative model. Iterative training is extremely useful because it eliminates the need to retrain a model from scratch every time you want to add new data. A model can be saved to a file and then retrained with additional examples at any point. 
+Let's jump right in and train our first model. We have provided a few directories containing tagsets that we will work with. We will train an iterative model. Iterative training is extremely useful because it eliminates the need to retrain a model from scratch every time you want to add new data. A model can be saved to a file and then retrained with additional examples at any point. 
 
 The initial tagsets we will be training on are contained in `demo_tagsets/iter_init`. If we list the contents of that directory searching specifically for `zsh`, `marisa`, and `wordpress`:
 
@@ -103,7 +103,7 @@ The following should have printed to the terminal:
     label: marisa prediction: tree
     label: zsh prediction: lynx
 
-A warning will also print because the program tried to calculate performance statistics with inefficient data from the three applications that were never predicted since our model was not trained on them. 
+A warning will also print because the program tried to calculate performance statistics with inefficient data from the three applications that were never predicted (since our model was not trained on them). 
 
 The information about what labels we missed is useful, but to get a complete picture of how the model performed, we should look in the `results` folder.
 
@@ -132,11 +132,11 @@ The `iterative_test-0.p` file is a [pickle](https://docs.python.org/3/library/pi
 Since this model is unable to identify instances of `zsh`, `marisa`, or `wordpress`, it will not be very useful in solving our problem. Let's see what we can do to make our model more effective. Return to the `demo` folder before moving on by typing `cd ..`.
 
 ## Retraining our Model
-In order to retrain our model to effectively classify instances of `zsh`, `marisa`, and `wordpress`, we need to supply it with examples of the applications. We have provided some in the directory of tagsets we generated earlier in the tutorial, `demo_tagsets/iter_add`. If we train the model with these examples, it should be able to recognize the three apps. 
+In order to retrain our model to effectively classify instances of `zsh`, `marisa`, and `wordpress`, we need to supply it with examples of the applications. We have provided some in the directory of tagsets we generated earlier in the tutorial, `demo_tagsets/new_tagsets`. If we train the model with these examples, it should be able to recognize the three apps. 
 
 The `-p` argument allows us to pass in a previously trained model to iteratively train. Run the following command:
 
-    ./demo_main.py -t demo_tagsets/iter_add -s demo_tagsets/sl_test_tag -o results -p iter_model.p
+    ./demo_main.py -t demo_tagsets/new_tagsets -s demo_tagsets/sl_test_tag -o results -p iter_model.p
 
 Now when we look at the prediction results (`iter_exp_summary-1.txt`):
 
