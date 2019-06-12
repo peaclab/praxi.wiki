@@ -32,7 +32,7 @@ The argument `-t` is the directory in which you would like to save the new chang
 
 Now switch to the other terminal and install `pandas` with the following command:
 
-    pip install pandas
+    pip3 install pandas --user
 
 Once the installation has finished, go back to the other terminal and hit `enter`. This will end the recording and save the changeset file to the `demo` directory. If you type `ls`, you will see our new changeset named `pandas-0.yaml`. 
 
