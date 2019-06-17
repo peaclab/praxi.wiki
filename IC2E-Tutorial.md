@@ -39,7 +39,11 @@ Once the installation has finished, go back to the other terminal and hit `enter
 You've successfully recorded a changeset! In practice, this process would be automated, but this is the basic process through which each automated changeset recording is completed. 
 
 ## Converting Changesets to Tagsets
-Now that you know how to record changesets, the next step is to understand how to convert them to tagsets, the format accepted by the machine learning tool VW. We will use the `tagset_gen.py` file to convert all of the changesets in `demo_changesets/new_changesets` to the currently empty directory `demo_tagsets/new_tagsets`. To do this, run:
+Now that you know how to record changesets, the next step is to understand how to convert them to tagsets, the format accepted by the machine learning tool VW. We will use the `tagset_gen.py` file to convert all of the changesets in `demo_changesets/new_changesets` to the currently empty directory `demo_tagsets/new_tagsets`. To do this, first we must create a directory for the tagsets that we will create:
+
+    mkdir demo_tagsets/new_tagsets
+
+Now, run:
 
     ./tagset_gen.py -c demo_changesets/new_changesets -t demo_tagsets/new_tagsets
 
@@ -78,7 +82,11 @@ We will see there are no example tagsets of any of these applications. Thus, we 
     demo_tagsets/sl_test_tag/wordpress.99361.mi.ubx.ts.tag
     demo_tagsets/sl_test_tag/wordpress.99455.mi.ubx.ts.tag
 
-We see that there are examples of these applications.
+We see that there are examples of these applications. 
+
+Before we do anything else, let's create a directory for any results generated:
+
+    mkdir results
 
 To train our first model, we need to provide the program `demo_main.py` with a training directory using the `-t` flag, a testing directory using the `-s` flag, a results directory with `-r`, and the name we want to give our trained model when we save it. We will also use the `-l` flag, which will print every missed prediction (and the correct label) to the command line (for a guide to all command line flags, see [this](https://github.com/deltasherlock/praxi/wiki/Command-Line-Arguments) page). Run the following command:
 
@@ -156,4 +164,4 @@ Now when we look at the prediction results (`iter_exp_summary-1.txt`):
 
 We can see that our model was able to correctly identify all of the tagsets! So, by retraining our initial model on examples of `zsh`, `marisa`, and `wordpress`, we improved its ability to identify these three applications when tested. 
 
-Congratulations, you have completed this tutorial! :)
+Congratulations, you have completed this tutorial! :) 
