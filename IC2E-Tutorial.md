@@ -62,19 +62,19 @@ The initial tagsets we will be training on are contained in `demo_tagsets/iter_i
 
 We will see there are no example tagsets of any of these applications. Thus, we will expect a model trained with these data to not be able to accurately predict labels for test tagsets for any of these three applications. Let's verify this expectation. We will test our model on the tagsets located in the directory `demo_tagsets/sl_test_tag`. If we run the same command as before on our test directory to check for instances of our three programs of interest:
 
-    ls demo_tagsets/sl_test_tag/zsh*
+    $ ls demo_tagsets/sl_test_tag/zsh*
 
     demo_tagsets/sl_test_tag/zsh.18607.rp.ubx.ts.tag  demo_tagsets/sl_test_tag/zsh.24191.rp.ubx.ts.tag
     demo_tagsets/sl_test_tag/zsh.19109.rp.ubx.ts.tag  demo_tagsets/sl_test_tag/zsh.28208.rp.ubx.ts.tag
     demo_tagsets/sl_test_tag/zsh.21011.rp.ubx.ts.tag
     
-    ls demo_tagsets/sl_test_tag/marisa*
+    $ ls demo_tagsets/sl_test_tag/marisa*
 
     demo_tagsets/sl_test_tag/marisa.20036.rp.ubx.ts.tag  demo_tagsets/sl_test_tag/marisa.26684.rp.ubx.ts.tag
     demo_tagsets/sl_test_tag/marisa.21066.rp.ubx.ts.tag  demo_tagsets/sl_test_tag/marisa.28179.rp.ubx.ts.tag
     demo_tagsets/sl_test_tag/marisa.21748.rp.ubx.ts.tag
 
-    ls demo_tagsets/sl_test_tag/wordpress*
+    $ ls demo_tagsets/sl_test_tag/wordpress*
 
     demo_tagsets/sl_test_tag/wordpress.100083.mi.ubx.ts.tag
     demo_tagsets/sl_test_tag/wordpress.100392.mi.ubx.ts.tag
