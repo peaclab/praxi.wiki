@@ -60,7 +60,7 @@ The initial tagsets we will be training on are contained in `demo_tagsets/iter_i
     ls demo_tagsets/iter_init/*marisa*
     ls demo_tagsets/iter_init/*wordpress*
 
-We will see there are no example tagsets of any of these applications. Thus, we will expect a model trained with these data to not be able to accurately predict labels for test tagsets for any of these three applications. Let's verify this expectation. We will test our model on the tagsets located in the directory ``. If we run the same command as before on our test directory to check for instances of our three programs of interest:
+We will see there are no example tagsets of any of these applications. Thus, we will expect a model trained with these data to not be able to accurately predict labels for test tagsets for any of these three applications. Let's verify this expectation. We will test our model on the tagsets located in the directory `demo_tagsets/sl_test_tag`. If we run the same command as before on our test directory to check for instances of our three programs of interest:
 
     ls demo_tagsets/sl_test_tag/zsh*
 
@@ -142,7 +142,7 @@ Since this model is unable to identify instances of `zsh`, `marisa`, or `wordpre
 ## Retraining our Model
 In order to retrain our model to effectively classify instances of `zsh`, `marisa`, and `wordpress`, we need to supply it with examples of the applications. We have provided some in the directory of tagsets we generated earlier in the tutorial, `demo_tagsets/new_tagsets`. If we train the model with these examples, it should be able to recognize the three apps. 
 
-The `-p` argument allows us to pass in a previously trained model to iteratively train. Run the following command:
+The `-p` argument allows us to pass in a previously trained model to iteratively train. Return to the `demo` directory (`cd ..`) and then run the following command:
 
     ./demo_main.py -t demo_tagsets/new_tagsets -s demo_tagsets/sl_test_tag -o results -p iter_model.p
 
