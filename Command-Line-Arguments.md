@@ -38,4 +38,4 @@ This file has a lot more options to play with. The command line flag options are
 * -p [classifier file name]
     * use this flag to provide a previous model to be incrementally trained 
 
-Note: iterative training will occur with both the `-i` 
+Note: iterative training will occur with either the `-i` or the `-p` flag
