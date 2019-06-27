@@ -39,3 +39,11 @@ This file has a lot more options to play with. The command line flag options are
     * use this flag to provide a previous model to be incrementally trained 
 
 Note: iterative training will occur with either the `-i` or the `-p` flag
+
+------------------------------------------------------------------------------------------------------------------
+The following arguments are only available in the production code, not the tutorial code:
+* -r
+    * Just train and save the model (must be used with iterative training)
+* -e
+    * Just test against a previously generated model and print results
+
