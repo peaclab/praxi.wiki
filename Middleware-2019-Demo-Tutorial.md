@@ -1,4 +1,4 @@
-# Welcome to the IC2E Praxi Tutorial
+# Welcome to the Middleware Praxi Tutorial
 In this tutorial, we will see a glimpse of how Praxi can be useful in cloud analytics. We will cover the following topics:
 * **Training, Testing and Saving a Model**
 * **Recording a Changeset**
