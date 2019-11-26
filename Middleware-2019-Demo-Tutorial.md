@@ -126,9 +126,9 @@ Now when we look at the prediction results (`less results/iter_exp_summary-1.txt
     PRECISION: 1.000 weighted
     RECALL   : 1.000 weighted
 
-Preds: 239
-Hits: 239
-Misses: 0
+    Preds: 239
+    Hits: 239
+    Misses: 0
 
 We can see that our model was able to correctly identify all of the tagsets! So, by retraining our initial model on examples of `pandas`, we improved its ability to identify this package when tested. 
 
