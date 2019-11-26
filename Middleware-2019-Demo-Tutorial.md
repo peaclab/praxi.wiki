@@ -108,9 +108,7 @@ To see your new tagset, run:
     view_tagset
 
 ## Retraining our Model
-In order to retrain our model to effectively classify instances of `zsh`, `marisa`, and `wordpress`, we need to supply it with examples of the applications. We have provided some in the directory of tagsets we generated earlier in the tutorial, `demo_tagsets/new_tagsets`. If we train the model with these examples, it should be able to recognize the three apps. 
-
-The `-p` argument allows us to pass in a previously trained model to iteratively train. Run the following command:
+In order to retrain our model to effectively classify instances of `pandas`, we need to supply it with examples of the package. If we train the model with our new pandas example, it should be able to recognize the package when it appears in the test set. Run the following command:
 
     retrain_model
 
