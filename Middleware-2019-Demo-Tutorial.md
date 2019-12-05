@@ -154,4 +154,4 @@ Congratulations, you have completed this tutorial! :)
 * **go_home**: `cd ~/praxi/middleware_demo`
 * **tutorial_reset**: `rm results/* iter_model* demo_changesets/new_changesets/* demo_tagsets/new_tagsets/*`
 
-For a guide to all command line flags, see [this](https://github.com/deltasherlock/praxi/wiki/Command-Line-Arguments) page).
+For a guide to all command line flags, see [this](https://github.com/deltasherlock/praxi/wiki/Command-Line-Arguments) page.
