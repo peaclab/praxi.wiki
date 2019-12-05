@@ -5,6 +5,8 @@ In this tutorial, we will see a glimpse of how Praxi can be useful in cloud anal
 * **Converting Changesets to Tagsets**
 * **Iteratively Training an Existing Model**
 
+![middlewareworkflow](https://user-images.githubusercontent.com/18174572/70254832-bc791e00-1753-11ea-88e1-4660e3798fa8.png)
+
 **Note**: This brief tutorial is intended to provide you with a overview of the tools that Praxi offers. For a more in-depth look, see the [comprehensive tutorial](https://github.com/deltasherlock/praxi/wiki/Comprehensive-Tutorial).
 
 ## Quick Workflow Overview 
@@ -18,7 +20,7 @@ Once the labeled tagsets are generated, they can be passed into VW to train a mo
 This tutorial will demonstrate Praxi's iterative training capabilities. We will start by training a model and testing it to show it fails to identify packages (specifically the Python package pandas) to which it was not exposed in the training phase. We will then record our own pandas changeset, convert it into a tagset, and then retrain our model. This new model will be able to identify examples of pandas.
 
 ## Training Your First Model
-Before you start, make sure you are in the proper directory with the `go_home` command. 
+Before you start, make sure you are in the proper directory with the `go_home` command. If this is not your first time running the tutorial, make sure to also run `tutorial_reset` and `pip3 uninstall pandas --yes` to clear old files. 
 
 Say you are tasked with maintaining the efficiency and security of a cloud server and you discover that the newest version of Python's `pandas` package, contains a bug resulting in security vulnerabilities. You need to be able to detect if a VM on the server installs this package so you can take measures to neutralize the threat. Luckily, Praxi makes this process simple.
 
@@ -81,18 +83,23 @@ We will need to record an example of a `pandas` installation if we want to be ab
 
 Open up a second terminal (we will need two for the recording process) and run the following command: 
 
-    record_pandas
+    record_pandas &
 
-You should now see the following printed to the terminal:
+The `&` tells the shell to run the process in the background. You should see output that looks something like this:
 
-    Recording started
-    Press Enter to continue...
+    [1] 798
 
-Now switch to the other terminal and install `pandas` with the following command:
+The `[1]` is the job ID of the command and `798` [process ID](https://en.wikipedia.org/wiki/Process_identifier). We will need the job id later, so make note of it. 
+
+Now that we have an open changeset, we need to record an installation of pandas by installing it. Run:
 
     install_pandas
 
-Once the installation has finished, go back to the other terminal and hit `enter`. This will end the recording and save the changeset file. To see the changeset that was generated, type:
+Once the installation has finished, we need to close and save the changeset. To do this, run 
+
+    fg [job ID]
+
+To bring the changeset recording script back to the foreground and then hit enter. You should see a message in the terminal that says `Recording stopped`. You can look at your newly recording changeset using the following command:
 
     view_changeset
 
