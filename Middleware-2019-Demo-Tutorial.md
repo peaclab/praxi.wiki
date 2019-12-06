@@ -81,8 +81,6 @@ Since this model is unable to identify instances of `pandas`, it will not be ver
 ## Recording a Changeset
 We will need to record an example of a `pandas` installation if we want to be able to identify the package. 
 
-Open up a second terminal (we will need two for the recording process) and run the following command: 
-
     record_pandas &
 
 The `&` tells the shell to run the process in the background. You should see output that looks something like this:
